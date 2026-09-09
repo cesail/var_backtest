@@ -1,17 +1,17 @@
 from src.db import get_connection
 
 
-def build_traffic_light():
+def build_result_table():
     with get_connection() as con:
         con.execute(
             """
-            CREATE OR REPLACE TABLE traffic_light AS
+            CREATE OR REPLACE TABLE result AS
             WITH scaled AS (
-                SELECT model, confidence_level, exceptions, n_obs,
+                SELECT model, confidence_level, n_obs, exceptions, exception_rate, p_kupiec, p_chris, p_cc, kupiec_stat, chris_stat, cc_stat,
                     CAST(CEIL(exceptions * 250.0 / NULLIF(n_obs, 0)) AS INTEGER) AS exc_250
                 FROM backtest_stats
             )
-            SELECT s.model, s.confidence_level, s.exceptions, s.n_obs, s.exc_250,
+            SELECT s.model, s.confidence_level, s.n_obs, s.exceptions, s.p_kupiec, s.p_chris, s.p_cc, s.kupiec_stat, s.chris_stat, s.cc_stat, s.exc_250,
                 z.zone, CURRENT_TIMESTAMP AS created_at
             FROM scaled s
             JOIN basel_zones z
@@ -19,8 +19,8 @@ def build_traffic_light():
             ORDER BY s.model, s.confidence_level;
             """
         )
-        print("[DEBUG] successfully built traffic_light table in db")
+        print("[DEBUG] successfully built result table in db")
 
 
 if __name__ == "__main__":
-    build_traffic_light()
+    build_result_table()
