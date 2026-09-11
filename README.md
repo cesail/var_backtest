@@ -3,10 +3,11 @@
 
 ## Overview
 
-Champion/challenger VaR backtesting on an in-process DuckDB pipeline. Built to mirror the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
+Champion/challenger VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
 
 **Champion:** Historical Simulation (HS)
-**Challengers:** GARCH · EWMA
+
+**Challengers:** GARCH, EWMA
 
 Each challenger is assessed for effective challenge via Kupiec POF (unconditional coverage), Christoffersen independence, Christoffersen conditional coverage, and Basel traffic-light zones.
 
@@ -45,7 +46,7 @@ flowchart TB
     direction LR
         BT[backtest_stats] -->|range join vs basel_zones| TL[result]
     end
-    FC -->|"backtest.sql breach counting, statistic tests"| BT
+    FC -->|"backtest.sql breach counting, statistical tests"| BT
     style top fill:none,stroke:none
     style bottom fill:none,stroke:none
 ```
