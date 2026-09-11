@@ -11,7 +11,7 @@ def build_result_table():
                     CAST(CEIL(exceptions * 250.0 / NULLIF(n_obs, 0)) AS INTEGER) AS exc_250
                 FROM backtest_stats
             )
-            SELECT s.model, s.confidence_level, s.n_obs, s.exceptions, s.p_kupiec, s.p_chris, s.p_cc, s.kupiec_stat, s.chris_stat, s.cc_stat, s.exc_250,
+            SELECT s.model, s.confidence_level, s.n_obs, s.exceptions, s.exception_rate, s.p_kupiec, s.p_chris, s.p_cc, s.kupiec_stat, s.chris_stat, s.cc_stat, s.exc_250,
                 z.zone, CURRENT_TIMESTAMP AS created_at
             FROM scaled s
             JOIN basel_zones z

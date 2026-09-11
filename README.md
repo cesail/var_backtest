@@ -1,12 +1,56 @@
-# Market Risk VaR Model Validation and Basel Backtesting 
-This is a Champion/challenger VaR backtesting project with an in-process DuckDB backed data pipeline.
+# VaR Model Validation and Basel Backtesting 
+---
 
-**Champing**: Historical simulation (HS), vs
-**Challengers**: GARCH, EWMA
+## Overview
+
+Champion/challenger VaR backtesting on an in-process DuckDB pipeline. Built to mirror the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
+
+**Champion:** Historical Simulation (HS)
+**Challengers:** GARCH · EWMA
+
+Each challenger is assessed for effective challenge via Kupiec POF (unconditional coverage), Christoffersen independence, Christoffersen conditional coverage, and Basel traffic-light zones.
+
 
 ## Data
-- Source: yfinance ^GSPC
-- Range: 2015-01-01 - 2026-01-01, which covers multiple stress periods including the 2020 COVID crash
+- Source: yfinance ^GSPC: S&P 500 
+- Range: 2015-01-01--2026-01-01, which covers multiple stress periods including the 2020 COVID crash
+
+
+
+
+
+## Schema
+
+| Layer | Table | Grain | Contents |
+|---|---|---|---|
+| raw | `raw` | date × asset | ingested prices, source-of-record |
+| clean | `daily_returns` | date × asset | log returns |
+| forecast | `var_forecasts` | date × model | out-of-sample VaR (HS / GARCH / EWMA) |
+| backtest | `backtest_stats` |  model | breach counts, exception rate, test statistics |
+| backtest | `result` | model | breach count → traffic-light zone,  test statistics|
+| reference | `basel_zones` | zone | zone thresholds for the range join |
+
+
+
+## Pipeline
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontSize':'18px','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#777777','edgeLabelBackground':'#ffffff'}}}%%
+flowchart TB
+    subgraph top[" "]
+    direction LR
+        SRC[source] -->|ingest| RAW[raw] -->|clean| CLEAN[daily_returns] -->|VaR models| FC[var_forecasts]
+    end
+    subgraph bottom[" "]
+    direction LR
+        BT[backtest_stats] -->|range join vs basel_zones| TL[result]
+    end
+    FC -->|"backtest.sql breach counting, statistic tests"| BT
+    style top fill:none,stroke:none
+    style bottom fill:none,stroke:none
+```
+
+
 
 ## Conclusion
 
@@ -20,8 +64,8 @@ This is a Champion/challenger VaR backtesting project with an in-process DuckDB 
 - File: data/var_backtest.duckdb
 - Schema: defined in sql/schema.sql
 
-### Conventions
-VaR is stored with raw sign, which is usually negative. Then, `breach = true` when `log_return < var`.
+## Conventions
+VaR is stored with raw sign, which is usually negative, i.e. `breach = true` when `log_return < var`.
 
 ## Reproduce
 ```
