@@ -14,13 +14,11 @@ Each challenger is assessed for effective challenge via Kupiec POF (unconditiona
 
 ## Data
 - Source: yfinance ^GSPC: S&P 500 
-- Range: 2015-01-01--2026-01-01, which covers multiple stress periods including the 2020 COVID crash
+- Range: 2015-01-01--2026-01-01, covering multiple stress periods including the 2020 COVID crash
 
 
 
-
-
-## Schema
+## SQL Schema
 
 | Layer | Table | Grain | Contents |
 |---|---|---|---|
@@ -33,7 +31,7 @@ Each challenger is assessed for effective challenge via Kupiec POF (unconditiona
 
 
 
-## Pipeline
+## Data Pipeline
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'fontSize':'18px','primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#777777','edgeLabelBackground':'#ffffff'}}}%%
@@ -53,7 +51,7 @@ flowchart TB
 
 
 
-## Conclusion
+## Result
 
 | Model   |  Exceptions |   Forecast days | Basel zone   |    Kupiec p |     Christoffersen Independence p |   Christoffersen Conditional Coverage p |   Kupiec stat |   Christoffersen Independence stat |   Christoffersen Conditional Coverage stat |
 |:--------|-------------:|--------:|:-------|------------:|------------:|------------:|--------------:|-------------:|----------:|
