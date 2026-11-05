@@ -1,9 +1,9 @@
-# VaR Model Validation and Basel Backtesting 
+# Time Series VaR Model Validation and Backtesting 
 ---
 
 ## Overview
 
-Champion/challenger VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
+Market risk VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
 
 **Champion:** Historical Simulation (HS)
 
