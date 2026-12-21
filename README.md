@@ -11,6 +11,10 @@ Market risk VaR backtesting on an in-process DuckDB pipeline. Built to demonstra
 
 Each challenger is assessed for effective challenge via the following statistical tests: Kupiec POF (unconditional coverage), Christoffersen independence, Christoffersen conditional coverage, and Basel traffic-light zones.
 
+**Result:** Using the following sample data, we found that the **GARCH** model passed the Christoffersen Independence test at the 99% confidence level, while the HS model failed the Christoffersen Independence test at the same confidence level. Passing this test shows that the GARCH model's breaches are statistically consistent with the independence assumption. This demonstrates the following feature:
+
+> The Historical Simulation (HS) model is slow to react to sudden surges in market volatility because it assigns equal weight to every observation in the lookback window, hence incapable of capturing volatility clustering during a stress period. Models that dynamically adjust to recent volatility, such as GARCH, scale up risk forecasts much faster after the initial shock, resulting in fewer breaches through a stress period.
+
 
 ## Data
 - Source: yfinance ^GSPC: S&P 500 
