@@ -16,6 +16,19 @@ Each challenger is assessed for effective challenge via the following statistica
 > The Historical Simulation (HS) model is slow to react to sudden surges in market volatility because it assigns equal weight to every observation in the lookback window, hence incapable of capturing volatility clustering during a stress period. Models that dynamically adjust to recent volatility, such as GARCH, scale up risk forecasts much faster after the initial shock, resulting in fewer breaches through a stress period.
 
 
+##  Tech Stack
+
+- **Analytics & Modeling:** Python, Pandas, Jupyter Notebook
+- **Database & Storage:** DuckDB, SQL
+
+The data pipeline is decoupled into two key components to ensure data integrity and auditability:
+1. **Storage & Archival Layer (DuckDB / SQL):** 
+   SQL manages the ingestion, initial data cleaning, and raw archival. It serves as the single source of truth for checkpoint storage and persist intermediate datasets at each stage of the pipeline.
+2. **Computational Layer (Python & Pandas):** 
+   Python drives the analytical operations across every processing phase: volatility modeling, forecasting, and backtesting. 
+After each computational stage, processed outputs are structured and written back to the database. This modular approach preserves the raw history, enables auditability, and prevents data contamination.
+
+
 ## Data
 - Source: yfinance ^GSPC: S&P 500 
 - Range: 2015-01-01--2026-01-01, covering multiple stress periods including the 2020 COVID crash
@@ -24,7 +37,6 @@ Each challenger is assessed for effective challenge via the following statistica
 ## DuckDB Database
 - File: data/var_backtest.duckdb
 - Schema: defined in sql/schema.sql
-
 
 
 ## SQL Schema
