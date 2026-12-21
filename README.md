@@ -17,6 +17,11 @@ Each challenger is assessed for effective challenge via the following statistica
 - Range: 2015-01-01--2026-01-01, covering multiple stress periods including the 2020 COVID crash
 
 
+## DuckDB Database
+- File: data/var_backtest.duckdb
+- Schema: defined in sql/schema.sql
+
+
 
 ## SQL Schema
 
@@ -59,9 +64,6 @@ flowchart TB
 | GARCH   |           40 |    2524 | green ✅  | 0.0065 ❌  | 0.1616 ✅  | 0.0093  ❌ |       7.4033 |      1.9594 |   9.3627 |
 | HS (champion)      |           43 |    2524 | yellow ⚠️ | 0.0012 ❌  | 0.0007 ❌ | < 0.0001 ❌ |      10.4248  |     11.5677  |  21.9925  |
   
-## Database
-- File: data/var_backtest.duckdb
-- Schema: defined in sql/schema.sql
 
 ## Conventions
 VaR is stored with raw sign, which is usually negative, i.e. `breach = true` when `log_return < var`.
