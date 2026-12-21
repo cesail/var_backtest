@@ -3,13 +3,13 @@
 
 ## Overview
 
-Market risk VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply hypothesis tests → classify under Basel traffic light.
+Market risk VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply statistical tests → classify under Basel traffic light.
 
 **Champion:** Historical Simulation (HS)
 
 **Challengers:** GARCH, EWMA
 
-Each challenger is assessed for effective challenge via Kupiec POF (unconditional coverage), Christoffersen independence, Christoffersen conditional coverage, and Basel traffic-light zones.
+Each challenger is assessed for effective challenge via the following statistical tests: Kupiec POF (unconditional coverage), Christoffersen independence, Christoffersen conditional coverage, and Basel traffic-light zones.
 
 
 ## Data
