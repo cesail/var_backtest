@@ -3,9 +3,9 @@
 
 ## Overview
 
-Market risk VaR backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply statistical tests → classify under Basel traffic light.
+Market risk VaR models backtesting on an in-process DuckDB pipeline. Built to demonstrate the backtesting workflow used in regulatory model validation: estimate VaR → count exceptions → apply statistical tests → classify under Basel traffic light.
 
-**Champion:** Historical Simulation (HS)
+**Champion:** Historical Simulation (HS) 
 
 **Challengers:** GARCH, EWMA
 
@@ -14,6 +14,16 @@ Each challenger is assessed for effective challenge via the following statistica
 **Result:** Using the following sample data, we found that the **GARCH** model passed the Christoffersen Independence test at the 99% confidence level, while the HS model failed the Christoffersen Independence test at the same confidence level. Passing this test shows that the GARCH model's breaches are statistically consistent with the independence assumption. This demonstrates the following feature:
 
 > The Historical Simulation (HS) model is slow to react to sudden surges in market volatility because it assigns equal weight to every observation in the lookback window, hence incapable of capturing volatility clustering during a stress period. Models that dynamically adjust to recent volatility, such as GARCH, scale up risk forecasts much faster after the initial shock, resulting in fewer breaches through a stress period.
+
+## VaR Models
+**Conventions**
+VaR is stored with raw sign, which is usually negative, i.e. `breach = true` when `log_return < var`.
+
+We use a confidence level of 99% to estimate daily VaR values.
+
+**Historical Simulation** is a nonparametric VaR model that estimates VaR from historical log-returns.  Under a 99% confidence level and a 250-days lookback window, VaR of the next day is predicted as the 1st percentile of the past 250 day log-returns.
+
+**EWMA** is a parametric VaR model that applies the variance time-series model $$\sigma_n^2 = \sum^n_{i=1} (1-\lambda) \lambda^{i-1} u_{n-i}^2 = (1-\lambda) u_{n-1}^2 + \lambda \sigma_{n-1}^2$$ and a distribution assumption of daily log-returns to estimate daily VaR values.  In this model, $u$ denoted the daily log-returns, and we choose the parameter $\lambda$ to be 0.94. We assume that daily log-returns follow a zero-mean normal distribution with the predicted variances, so daily VaR is predicted as $z_{0.99} \sigma^2_n.$
 
 
 ##  Tech Stack
@@ -26,7 +36,7 @@ The data pipeline is decoupled into two key components to ensure data integrity 
    SQL manages the ingestion, initial data cleaning, and raw archival. It serves as the single source of truth for checkpoint storage and persist intermediate datasets at each stage of the pipeline.
 2. **Computational Layer (Python & Pandas):** 
    Python drives the analytical operations across every processing phase: volatility modeling, forecasting, and backtesting. 
-After each computational stage, processed outputs are structured and written back to the database. This modular approach preserves the raw history, enables auditability, and prevents data contamination.
+After each computational stage, processed outputs are written back to the SQL database. This modular approach preserves the raw history, enables auditability, and prevents data contamination.
 
 
 ## Data
@@ -72,7 +82,12 @@ flowchart TB
 
 
 
-## Result
+## Results
+
+![forecasts](images/forecasts.png)
+
+![breaches](images/breaches.png)
+
 
 | Model   |  Exceptions |   Forecast days | Basel zone   |    Kupiec p |     Christoffersen Independence p |   Christoffersen Conditional Coverage p |   Kupiec stat |   Christoffersen Independence stat |   Christoffersen Conditional Coverage stat |
 |:--------|-------------:|--------:|:-------|------------:|------------:|------------:|--------------:|-------------:|----------:|
@@ -81,8 +96,7 @@ flowchart TB
 | HS (champion)      |           43 |    2524 | yellow ⚠️ | 0.0012 ❌  | 0.0007 ❌ | < 0.0001 ❌ |      10.4248  |     11.5677  |  21.9925  |
   
 
-## Conventions
-VaR is stored with raw sign, which is usually negative, i.e. `breach = true` when `log_return < var`.
+
 
 ## Reproduce
 ```
