@@ -9,7 +9,7 @@ SCHEMA_PATH = r"sql/schema.sql"
 @contextmanager
 def get_connection(read_only: bool = False):
     con = duckdb.connect(DB_PATH, read_only=read_only)
-    print(f"[DEBUG] Connect to: {Path(DB_PATH).resolve()}")
+    # print(f"[DEBUG] Connect to: {Path(DB_PATH).resolve()}")
     try:
         yield con
     finally:
