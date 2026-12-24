@@ -27,7 +27,7 @@ def download_prices(tickers=TICKERS, start=START, end=END) -> pd.DataFrame:
         frames.append(raw)
 
     df = pd.concat(frames, ignore_index=True) 
-    print("[DEBUG] successfully downloaded raw data")
+    print("successfully downloaded raw data")
     return df[["date", "ticker", "open", "high", "low", "close", "adj_close", "volume"]]
 
 

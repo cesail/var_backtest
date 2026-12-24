@@ -21,7 +21,7 @@ def garch_var_one_step(returns_window, confidence=0.99, dist='t'):
     
     am = arch_model(returns_window * 100, vol='Garch', p=1, q=1, dist=dist)
     res = am.fit(disp='off')
-    # fitting parameters: mu, onega, alpha, beta, nu
+    # fitting parameters: mu, omega, alpha, beta, nu
     # mu: the constant mean of the return equation, r_t = mu + epsilon_t, where epsilon_t = sigma_t * z_t is the GARCH-modeled residual
     # nu: the degree of freedom that the t-distribution should use
 
