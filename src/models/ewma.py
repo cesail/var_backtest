@@ -19,8 +19,9 @@ def ewma_var(returns, lam=0.94, confidence=0.99):
     # note pandas uses alpha=1-lam for the weight on the most recent log-return
     # sigma_n^2 = \sum^n_{i=1} lam^{i-1} r_{n-i}^2 
     #           = (1-lam) r_{n-1}^2 + lam sigma_{n-1}^2
-    var_series = returns.ewm(alpha=1-lam).var()
 
+    #var_series = returns.ewm(alpha=1-lam).var()
+    var_series = returns.pow(2).ewm(alpha=1-lam, adjust=False).mean()
 
     # assume a zero daily return mean
     sigma = np.sqrt(var_series)
